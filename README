@@ -1,0 +1,17 @@
+code-discordrp
+==============
+
+A small VS Code extension that reflects editor and Git repository state in
+Discord Rich Presence.
+
+Requirements
+------------
+
+	git		# available in PATH
+	Discord 	# running local desktop client
+
+Platform Support
+----------------
+
+Targets Discord's local IPC transport on Linux distributions (including
+Flatpak and Snap), macOS, and Windows.
