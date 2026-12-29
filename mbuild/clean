@@ -6,4 +6,5 @@ distclean:
 	rm -rf build include/generated
 
 clean:
-	rm -rf build/lib build/$(name).* build/package.* include/generated
+	rm -f build/lib/* build/$(name).* build/package.* include/generated/* \
+	      build/.debug

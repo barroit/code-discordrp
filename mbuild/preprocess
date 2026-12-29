@@ -2,12 +2,16 @@
 
 pp-lib := build/lib/bootstrap.js
 
+pp-cmd := build/command/enable.js \
+	  build/command/disable.js
+
 pp-meta := build/package.json
 
 -include $(pp-lib:.js=.d)
+-include $(pp-cmd:.js=.d)
 -include $(pp-meta:.json=.d)
 
-build/lib/bootstrap.js: include/generated/cmdtab.h
+build/lib/bootstrap.js: include/generated/cmdlist.h
 
 build/package.json: include/generated/build.h include/generated/cmdtab.h
 

@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-build/$(name).rollup: $(pp-lib)
-	rollup --silent --format es --sourcemap inline --external vscode $< >$@
+build/$(name).rollup: $(pp-lib) $(pp-cmd)
+	rollup --silent --format es --inlineDynamicImports --sourcemap inline \
+	       --external vscode $< >$@
 
 build/$(name).terser: build/$(name).rollup
 	terser --module --ecma 2020 --mangle --comments false \

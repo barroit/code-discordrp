@@ -20,8 +20,7 @@ NR > 1 {
 	print "{"
 	printf "   \"command\": \"%s.%s\",\n", cat, cmd
 	printf "   \"title\": \"%s\",\n", cmd
-	printf "   \"category\": \"%s\",\n", cat
-	printf "   \"filename\": \"%s\"\n", $0
+	printf "   \"category\": \"%s\"\n", cat
 	printf "}"
 }
 
