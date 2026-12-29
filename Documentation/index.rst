@@ -11,3 +11,4 @@ Developer Documentation
    :maxdepth: 2
 
    mbuild
+   core-api/index

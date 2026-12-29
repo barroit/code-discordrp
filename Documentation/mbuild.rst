@@ -12,7 +12,7 @@ The default target builds the VS Code extension package build/$(name).vsix.
 the extension.
 
 Configuration
--------------
+=============
 
 name
 	Sets the extension name and command prefix in Makefile.
@@ -25,7 +25,7 @@ DEBUG
 	(``DEBUG=1 make``).
 
 Targets
--------
+=======
 
 build/$(name).vsix
 	Packages the extension archive with vsce(1).
@@ -45,7 +45,7 @@ distclean
 	unbuilt state.
 
 Module Layout
--------------
+=============
 
 Makefile includes mbuild/ rule files in order:
 
@@ -68,10 +68,10 @@ mbuild/clean
 	Build artifact cleanup rules.
 
 Build Rules
------------
+===========
 
 Build Graph
-~~~~~~~~~~~
+-----------
 
 Dependency graph for the default target build/$(name).vsix::
 
@@ -97,7 +97,7 @@ Dependency graph for the default target build/$(name).vsix::
 	└── build/<FILE> (copied as-is from <FILE>)
 
 Stale-Output Updates
-~~~~~~~~~~~~~~~~~~~~
+--------------------
 
 Targets whose content changes outside Make's file dependency graph run on every
 invocation and update their output through mbuild/helper macros, preserving
@@ -113,7 +113,7 @@ mv-stale-c
 	updates DST with mv-stale-f, passing CMD as LABEL.
 
 Probes and Generated Headers
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----------------------------
 
 build/probe/repo/ holds plain-text repository metadata:
 
@@ -147,7 +147,7 @@ include/generated/cmdlist.h
 	``import('../command/<CMD>.js')``, emitted by scripts/gen-cmdlist.awk.
 
 Preprocessing
-~~~~~~~~~~~~~
+-------------
 
 mbuild/preprocess tracks three target lists:
 
@@ -174,7 +174,7 @@ files under command/ must also appear in pp-cmd to be preprocessed,
 dependency-tracked, and included in the bundle prerequisites.
 
 Bundling and Minification
-~~~~~~~~~~~~~~~~~~~~~~~~~
+-------------------------
 
 rollup(1) bundles $(pp-lib) and $(pp-cmd) into build/$(name).rollup as a single
 file, keeping vscode external. terser(1) minifies build/$(name).rollup into
@@ -188,7 +188,7 @@ bundle. build/.debug records whether DEBUG was set so toggling DEBUG forces
 build/$(name).js to rebuild.
 
 Packaging
-~~~~~~~~~
+---------
 
 Packaging files are copied into build/ by build/%. vsce(1) packages build/ into
 build/$(name).vsix, omitting intermediate artifacts listed in .vscodeignore.
