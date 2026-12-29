@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+define mv-stale-f
+	test -f $(2) && cmp -s $(1) $(2) && test -z "$(3)" || { \
+		mv $(1) $(2) && \
+		touch $(2) && \
+		$(if $(4),printf '%s >$(2)\n' '$(subst ','"'"',$(4))',:); \
+	}
+endef
+
+define mv-stale-c
+	trap 'rm -f .tmp-$$$$' EXIT; \
+	($(1)) >.tmp-$$$$; \
+	$(call mv-stale-f,.tmp-$$$$,$(2),$(3),$(1))
+endef
+
+define pp
+	cpp -P -MMD -MP -iquote include -MF $(basename $(2)).d -MT $(2) \
+	    $(1) >$(2)
+endef

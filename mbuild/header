@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+include/generated/build.h: build/probe/repo/name \
+			   build/probe/repo/version \
+			   build/probe/repo/url \
+			   build/probe/repo/url_npm
+	@mkdir -p $(@D)
+	printf '%s\n' $^ | \
+	./scripts/gen-header.sh BUILD -e s,^build/probe/,build/, >$@
+
+include/generated/cmdtab.h: .force
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,printf '%s\n' command/*.js | \
+		./scripts/gen-cmdtab.awk $(name),$@)
+
+build/probe/repo/name: .force
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,printf '%s\n' $(name),$@)
+
+build/probe/repo/version: .force
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,printf '%s\n' $(version),$@)
+
+build/probe/repo/url: .force
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,git remote get-url $$(git remote show | head -n1),$@)
+
+build/probe/repo/url_npm: build/probe/repo/url
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,printf 'git+ssh://%s\n' $(file <$<),$@)

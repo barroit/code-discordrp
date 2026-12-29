@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+pp-lib := build/lib/bootstrap.js
+
+pp-meta := build/package.json
+
+-include $(pp-lib:.js=.d)
+-include $(pp-meta:.json=.d)
+
+build/lib/bootstrap.js: include/generated/cmdtab.h
+
+build/package.json: include/generated/build.h include/generated/cmdtab.h
+
+build/%.js: %.js
+	@mkdir -p $(@D)
+	$(call pp,$<,$@)
+
+build/%.json: %.json
+	@mkdir -p $(@D)
+	$(call pp,$<,$@)

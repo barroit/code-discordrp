@@ -11,7 +11,7 @@
 - Use `snake_case` for identifiers.
 - Use tabs for indentation.
 - Use single quotes for string literals.
-- Use semicolons at the end of statements.
+- Don't use semicolons at the end of statements.
 - Put `{` on a new line after a function header (not `function f() {`).
 - Declare variables at the beginning of their enclosing block.
 - Store module state in a module-scoped `ctx` object.

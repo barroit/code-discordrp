@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+build/$(name).rollup: $(pp-lib)
+	rollup --silent --format es --sourcemap inline --external vscode $< >$@
+
+build/$(name).terser: build/$(name).rollup
+	terser --module --ecma 2020 --mangle --comments false \
+	       --compress 'passes=3,pure_getters=true,unsafe=true' <$< >$@
+
+build/$(name).js: build/$(name).$(if $(DEBUG),rollup,terser) build/.debug
+	trap 'rm -f .tmp-$$$$' EXIT; \
+	head -n2 package.json >.tmp-$$$$; \
+	cat $< >>.tmp-$$$$; \
+	mv .tmp-$$$$ $@
+
+build/.debug: .force
+	@mkdir -p $(@D)
+	@$(call mv-stale-c,printf '%s\n' '$(if $(DEBUG),y,n)',$@)

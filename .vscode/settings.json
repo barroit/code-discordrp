@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+
+{
+   "files.associations": {
+      "**/mbuild/*": "makefile",
+   },
+   "search.exclude": {
+      "**/material-icon": true,
+   },
+   "git.ignoredRepositories": [
+      "material-icon",
+   ],
+}
