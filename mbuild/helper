@@ -16,5 +16,6 @@ endef
 
 define pp
 	cpp -P -MMD -MP -iquote include -MF $(basename $(2)).d -MT $(2) \
+	    -DNULL=null \
 	    $(1) >$(2)
 endef

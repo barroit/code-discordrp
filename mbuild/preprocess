@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-pp-lib := build/lib/bootstrap.js
+pp-lib := build/lib/bootstrap.js \
+	  build/lib/event.js
 
 pp-cmd := build/command/enable.js \
 	  build/command/disable.js
