@@ -13,7 +13,7 @@ include/generated/cmdtab.h: .force
 	@$(call mv-stale-c,printf '%s\n' ./command/*.js | \
 		./scripts/gen-cmdtab.awk $(name),$@)
 
-include/generated/cmdlist.h: .force $(addprefix build/,$(wildcard command/*))
+include/generated/cmdlist.h: .force
 	@mkdir -p $(@D)
 	@$(call mv-stale-c,printf '../%s\n' command/*.js | \
 		./scripts/gen-cmdlist.awk $(name),$@)

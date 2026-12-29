@@ -10,4 +10,4 @@ Developer Documentation
 .. toctree::
    :maxdepth: 2
 
-   build-system/index
+   mbuild
