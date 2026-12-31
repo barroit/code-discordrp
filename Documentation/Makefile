@@ -3,7 +3,7 @@
 .PHONY: html
 
 html:
-	sphinx-build --conf-dir sphinx -q --builder $@ . build/$@
+	sphinx-build --conf-dir sphinx -q --builder $@ . build
 
 .PHONY: distclean
 

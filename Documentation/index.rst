@@ -10,5 +10,5 @@ Developer Documentation
 .. toctree::
    :maxdepth: 2
 
-   mbuild
+   mbuild/index
    core-api/index

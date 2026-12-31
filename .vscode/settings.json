@@ -3,6 +3,7 @@
 {
    "files.associations": {
       "**/mbuild/*": "makefile",
+      "**/Documentation/mbuild/*.rst": "restructuredtext",
    },
    "search.exclude": {
       "**/material-icon": true,
