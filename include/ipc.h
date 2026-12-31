@@ -6,14 +6,7 @@
 #ifndef IPC_H
 #define IPC_H
 
-/**
- * macro IPC_CONNECTING - Indicate connection or reconnection is in progress.
- */
 #define IPC_CONNECTING (1 << 0)
-
-/**
- * macro IPC_CONNECTED - Indicate the IPC socket is ready.
- */
 #define IPC_CONNECTED (1 << 1)
 
 /**
@@ -41,7 +34,8 @@
 /**
  * ipc_start() - Start connecting to a Discord IPC socket.
  *
- * Must be called after ipc_set_ops().
+ * Must be called after ipc_set_ops(). Must not be called again before
+ * ipc_stop().
  */
 #define ipc_start() __ipc_start()
 

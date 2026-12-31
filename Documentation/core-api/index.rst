@@ -8,3 +8,4 @@ Core API
    :maxdepth: 1
 
    event
+   ipc
