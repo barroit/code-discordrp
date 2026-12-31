@@ -1,9 +1,26 @@
-# Header Doc Comments
+==============
+Header Comment
+==============
 
-- Document only what the implementation actually does and enforces in practice. Never speculate about hypothetical callers, unverified constraints, or theoretical cases; stop and ask if intent or behavior isn't clear from the code.
-- Use `/** ... */` doc comments; separate blocks from preceding declarations with a blank line.
-- Use standard headers: `func() - brief` for functions, `macro NAME - brief` for macros, `struct|union|enum|typedef name - brief` for types, and `DOC: title` for overview blocks.
-- Use imperative verb phrases for function and macro brief lines (`Mark a function...`), noun phrases for types (`Exit routine type.`), and declarative prose for the body.
-- Use doc-comment inline markup, not RST literals: `@arg` for parameters, `%CONST` for constants, `&struct name` for types, `func()` for functions.
-- Document every parameter with `@name:`, every non-void function return value with `Return:`, and expression-like macros with `Return:` only when the evaluated result isn't obvious from the brief line. Add `Context:` only when locking, sleep, or thread-safety constraints actually apply.
-- Omit the detailed body when the brief line and `@arg:`/`Return:` already cover the behavior; never restate the brief line.
+kernel-doc
+==========
+
+Do not claim unverified behavior or constraints; stop and ask if intent or
+behavior is unclear.
+
+Limit the body to preconditions, invariants, call-ordering or lifetime
+constraints, and failure or invalidation conditions. Skip control flow, internal
+steps, and what a call does not do; omit the body if none apply.
+
+Assume non-null pointers by default; document NULL only when accepted. Write
+"does nothing" or "no-op" when a call has zero effect. State each cross-function
+ordering rule once.
+
+Use ``macro NAME - brief`` for macros. Write imperative purpose statements for
+function and macro briefs (not steps), and noun phrases for type briefs.
+
+Use @arg for every parameter and "Return:" for every non-void function return
+value. Add "Return:" on expression-like macros only when non-obvious, and
+"Context:" only when locking, sleep, or thread-safety applies.
+
+Use @arg, %CONST, &struct name, and func() for inline references.

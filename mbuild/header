@@ -11,12 +11,12 @@ include/generated/build.h: build/probe/repo/name \
 include/generated/cmdtab.h: .force
 	@mkdir -p $(@D)
 	@$(call mv-stale-c,printf '%s\n' ./command/*.js | \
-		./scripts/gen-cmdtab.awk $(name),$@)
+			   ./scripts/gen-cmdtab.awk $(name),$@)
 
 include/generated/cmdlist.h: .force
 	@mkdir -p $(@D)
 	@$(call mv-stale-c,printf '../%s\n' command/*.js | \
-		./scripts/gen-cmdlist.awk $(name),$@)
+			   ./scripts/gen-cmdlist.awk $(name),$@)
 
 build/probe/repo/name: .force
 	@mkdir -p $(@D)

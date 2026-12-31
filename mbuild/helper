@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+# $(call mv-stale-f,src,dst[,force[,cmd]])
+#	Replace @dst with @src if their contents differ or @force is nonempty.
+#	Print @cmd only when @dst is replaced.
+#
 define mv-stale-f
 	test -f $(2) && cmp -s $(1) $(2) && test -z "$(3)" || { \
 		mv $(1) $(2) && \
@@ -8,6 +12,9 @@ define mv-stale-f
 	}
 endef
 
+# $(call mv-stale-c,cmd,dst[,force])
+#	Update @dst as in mv-stale-f, using stdout from @cmd as @src.
+#
 define mv-stale-c
 	trap 'rm -f .tmp-$$$$' EXIT; \
 	($(1)) >.tmp-$$$$; \
