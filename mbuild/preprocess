@@ -2,7 +2,8 @@
 
 pp-lib := build/lib/bootstrap.js \
 	  build/lib/event.js \
-	  build/lib/ipc.js
+	  build/lib/ipc.js \
+	  build/lib/git.js
 
 pp-cmd := build/command/enable.js \
 	  build/command/disable.js

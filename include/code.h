@@ -8,6 +8,7 @@
 
 import {
 	commands as code_commands,
+	workspace as code_workspace,
 } from 'vscode'
 
 #define code_cmd_add code_commands.registerCommand
