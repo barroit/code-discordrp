@@ -16,6 +16,10 @@ import {
 
 #define code_editor code_window.activeTextEditor
 
+#define code_focused code_window.state.focused
+
+#define code_on_focus code_window.onDidChangeWindowState
+
 #define code_ws_roots code_workspace.workspaceFolders
 
 #define code_ws_file code_workspace.workspaceFile
