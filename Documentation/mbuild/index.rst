@@ -9,7 +9,8 @@ Requirements and Targets
 
 mbuild requires GNU Make 4.3 or later. Built-in implicit rules and variables are
 disabled, and symlink target timestamps are checked. External tools used by the
-build system are cpp(1), awk(1), sh(1), git(1), rollup, terser, vsce, and code.
+build system are cpp(1), awk(1), sh(1), git(1), tsc, node(1), rollup, terser,
+vsce, and code.
 
 The default goal is build/<name>.vsix. Repository name and version are set in
 Makefile. Additional targets are:
@@ -49,6 +50,8 @@ include/generated/cmdlist.h
 
 include/generated/cmdtab.h
 	Defines the command table for package.json.
+
+The icon map is generated from material-icon into include/generated/icomap.h.
 
 Preprocessing
 =============

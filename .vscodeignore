@@ -1,12 +1,14 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 command/**
-probe/**
 lib/**
+material-icon/**
+probe/**
+scripts/**
 
 .debug
 *.d
 *.pp
 
-discordrp.rollup
-discordrp.terser
+*.rollup
+*.terser

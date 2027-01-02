@@ -21,6 +21,8 @@ include mbuild/header
 
 include mbuild/preprocess
 
+include mbuild/compile
+
 include mbuild/executable
 
 include mbuild/install

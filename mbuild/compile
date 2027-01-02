@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+build/%.js: %.ts
+	tsc --rewriteRelativeImportExtensions -outDir build $<

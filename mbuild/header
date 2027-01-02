@@ -18,6 +18,10 @@ include/generated/cmdlist.h: .force
 	@$(call mv-stale-c,printf '../%s\n' command/*.js | \
 			   ./scripts/gen-cmdlist.awk $(name),$@)
 
+include/generated/icomap.h: build/gen-icomap.terser
+	@mkdir -p $(@D)
+	node $< >$@
+
 build/probe/repo/name: .force
 	@mkdir -p $(@D)
 	@$(call mv-stale-c,printf '%s\n' $(name),$@)
