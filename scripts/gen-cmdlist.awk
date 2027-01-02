@@ -12,6 +12,7 @@ BEGIN {
 	cmd = $NF
 
 	sub(/\.js$/, "", cmd)
+	sub(/\.js$/, ".pp", $0)
 
 	printf "[ '%s.%s', import('%s') ],\n", cat, cmd, $0
 }

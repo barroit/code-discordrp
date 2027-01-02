@@ -1,18 +1,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 build/$(name).rollup: $(pp-lib) $(pp-cmd)
-	rollup --silent --format es --inlineDynamicImports --sourcemap inline \
-	       --external vscode $< >$@
 
 build/$(name).terser: build/$(name).rollup
-	terser --module --ecma 2020 --mangle --comments false \
-	       --compress 'passes=3,pure_getters=true,unsafe=true' <$< >$@
 
 build/$(name).js: build/$(name).$(if $(DEBUG),rollup,terser) build/.debug
 	trap 'rm -f .tmp-$$$$' EXIT; \
-	head -n2 package.json >.tmp-$$$$; \
+	head -n2 package.js >.tmp-$$$$; \
 	cat $< >>.tmp-$$$$; \
 	mv .tmp-$$$$ $@
+
+build/%.rollup:
+	rollup --silent --format es --inlineDynamicImports --sourcemap inline \
+	       --external vscode $< >$@
+
+build/%.terser:
+	terser --module --ecma 2020 --mangle --comments false \
+	       --compress 'passes=3,pure_getters=true,unsafe=true' <$< >$@
 
 build/.debug: .force
 	@mkdir -p $(@D)

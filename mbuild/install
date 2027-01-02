@@ -10,12 +10,19 @@ uninstall:
 	     $$(code --list-extensions | grep $(name) || printf '39\n')
 
 build/$(name).vsix: build/$(name).js \
-		    $(pp-meta) \
+		    build/package.json \
 		    build/README.md \
 		    $(addprefix build/,$(wildcard LICENSES/*)) \
 		    build/media/negi.png \
 		    build/.vscodeignore
-	cd build; vsce package --skip-license -o ../$@
+	cd build; \
+	vsce package --no-rewrite-relative-links --skip-license -o ../$@
+
+build/package.json: build/package.pp
+	cp $< $@
+
+build/README.md: build/README.pp
+	cp $< $@
 
 build/%: %
 	@mkdir -p $(@D)

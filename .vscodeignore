@@ -6,6 +6,7 @@ lib/**
 
 .debug
 *.d
+*.pp
 
 discordrp.rollup
 discordrp.terser

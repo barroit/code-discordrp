@@ -21,7 +21,7 @@ uninstall
 	Removes the installed extension.
 
 clean
-	Removes build outputs while keeping probed repository data.
+	Drops intermediate build artifacts while keeping metadata.
 
 distclean
 	Drops all build system generated files.
@@ -57,13 +57,13 @@ Source files listed in pp-lib, pp-cmd, and pp-meta are preprocessed into build/.
 Preprocessing runs cpp(1). The build system supports incremental preprocessing.
 
 Since header dependencies are emitted only after the first preprocess (via
-incremental preprocessing), build/lib/bootstrap.js and build/package.json
-declare their required generated headers directly.
+incremental preprocessing), some of the targets declare their required generated
+headers directly.
 
 Bundling
 ========
 
-rollup bundles build/lib/bootstrap.js, which serves as the bootstrap entry point
+rollup bundles build/lib/bootstrap.pp, which serves as the bootstrap entry point
 for the entire extension.
 
 build/<repo_name>.js is copied from either build/<repo_name>.rollup or

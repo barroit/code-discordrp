@@ -1,27 +1,24 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-pp-lib := build/lib/bootstrap.js \
-	  build/lib/event.js \
-	  build/lib/ipc.js \
-	  build/lib/git.js
+pp-lib := build/lib/bootstrap.pp \
+	  build/lib/event.pp \
+	  build/lib/ipc.pp \
+	  build/lib/git.pp
 
-pp-cmd := build/command/enable.js \
-	  build/command/disable.js
+pp-cmd := build/command/enable.pp \
+	  build/command/disable.pp
 
-pp-meta := build/package.json
+pp-meta := build/package.pp \
+	   build/README.pp
 
--include $(pp-lib:.js=.d)
--include $(pp-cmd:.js=.d)
--include $(pp-meta:.json=.d)
+-include $(pp-lib:.pp=.d) $(pp-cmd:.pp=.d) $(pp-meta:.pp=.d)
 
-build/lib/bootstrap.js: include/generated/cmdlist.h
+build/lib/bootstrap.pp: include/generated/cmdlist.h
 
-build/package.json: include/generated/build.h include/generated/cmdtab.h
+build/package.pp: include/generated/build.h include/generated/cmdtab.h
 
-build/%.js: %.js
+build/%.pp: %.js
 	@mkdir -p $(@D)
-	$(call pp,$<,$@)
-
-build/%.json: %.json
-	@mkdir -p $(@D)
-	$(call pp,$<,$@)
+	cpp -P -MMD -MP -iquote include -MF $(basename $@).d -MT $@ \
+	    -DNULL=null \
+	    $< >$@
