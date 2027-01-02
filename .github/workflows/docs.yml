@@ -44,7 +44,7 @@ jobs:
 
          - uses: actions/upload-pages-artifact@v5
            with:
-              path: master/Documentation/build/html
+              path: master/Documentation/build
 
    deploy:
       needs:   build
