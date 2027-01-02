@@ -10,3 +10,4 @@ Core API
    event
    ipc
    git
+   presence

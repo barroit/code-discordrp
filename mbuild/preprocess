@@ -3,7 +3,8 @@
 pp-lib := build/lib/bootstrap.pp \
 	  build/lib/event.pp \
 	  build/lib/ipc.pp \
-	  build/lib/git.pp
+	  build/lib/git.pp \
+	  build/lib/presence.pp
 
 pp-cmd := build/command/enable.pp \
 	  build/command/disable.pp
@@ -14,6 +15,8 @@ pp-meta := build/package.pp \
 -include $(pp-lib:.pp=.d) $(pp-cmd:.pp=.d) $(pp-meta:.pp=.d)
 
 build/lib/bootstrap.pp: include/generated/cmdlist.h
+
+build/lib/presence.pp: include/generated/icomap.h
 
 build/package.pp: include/generated/build.h include/generated/cmdtab.h
 

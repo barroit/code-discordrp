@@ -8,9 +8,18 @@
 
 import {
 	commands as code_commands,
+	window as code_window,
 	workspace as code_workspace,
 } from 'vscode'
 
 #define code_cmd_add code_commands.registerCommand
+
+#define code_editor code_window.activeTextEditor
+
+#define code_ws_roots code_workspace.workspaceFolders
+
+#define code_ws_file code_workspace.workspaceFile
+
+#define code_rel_path code_workspace.asRelativePath
 
 #endif /* CODE_H */
